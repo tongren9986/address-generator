@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+pydantic>=2
+httpx>=0.28
+pytest
+phonenumberslite

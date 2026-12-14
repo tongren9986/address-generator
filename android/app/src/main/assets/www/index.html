@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://ipwho.is https://ipapi.co; base-uri 'none'; form-action 'none'">
+<title>Address Generator · 账单地址生成器</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="mark.svg">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<img src="mark.svg" width="44" height="44" alt="">
+<div><b>Address Generator</b><small>账单地址生成器</small></div>
+<span id="status">离线模式</span>
+<button id="geo" class="primary" data-icon="globe">检测当前出口 IP</button>
+<button id="more" data-icon="tune" aria-expanded="false" aria-controls="advanced">指定 IP</button>
+</div></header>
+<main class="wrap">
+<section id="advanced" hidden>
+<label>指定 IP<input id="ip" placeholder="IPv4 / IPv6，留空检测出口"></label>
+<button id="lookup" class="primary">查询指定 IP</button>
+<small>仅点击查询时联系 ipwho.is，失败后尝试 ipapi.co。使用手机当前网络。</small>
+</section>
+<p id="info" hidden role="status"></p>
+<div class="work">
+<section class="panel">
+<h2 data-icon="tune">生成设置</h2>
+<h3>国家 / 地区</h3>
+<div id="countries">
+<button data-id="US"><i class="US"></i>美国</button>
+<button data-id="JP"><i class="JP"></i>日本</button>
+<button data-id="CA"><i class="CA"></i>加拿大</button>
+<button data-id="AU"><i class="AU"></i>澳大利亚</button>
+</div>
+<label id="taxrow" class="switch">仅免税州 <input type="checkbox" id="tax"></label>
+<label id="jprow" hidden>地址语言<select id="jp"><option value="roman">英文罗马音 · 国际表单推荐</option><option value="native">日文原样</option></select></label>
+<label>州 / 省 / 都道府县<select id="state"></select></label>
+<label>城市<select id="city"></select></label>
+<label class="switch">包含公寓 / 单元号<input id="line2" type="checkbox"></label>
+<h3>生成数量</h3>
+<div id="count"><button aria-pressed="true">1</button><button>3</button><button>5</button></div>
+<button id="generate" class="primary" data-icon="spark">生成地址</button>
+</section>
+<div id="cards"></div>
+</div>
+<section class="recent"><div class="bar"><h2 data-icon="clock">最近生成</h2><small>仅保存在本机</small><button id="clear" data-icon="trash">清空历史</button></div><div id="history"></div></section>
+<footer>地址为合成格式模板，不能保证可投递或通过验证。若虚拟卡启用 AVS，请使用与发卡行登记一致的账单地址和邮编。税务标签仅供参考。</footer>
+</main>
+<div id="toast" role="status"></div>
+</body></html>
