@@ -61,9 +61,10 @@ class MainActivity : Activity() {
 class ClipboardBridge(private val clipboard: ClipboardManager?) {
     @JavascriptInterface
     fun copyText(text: String): Boolean {
-        if (clipboard == null || text.length > 65536) return false
+        val manager = clipboard ?: return false
+        if (text.length > 65536) return false
         return runCatching {
-            clipboard.setPrimaryClip(ClipData.newPlainText("Address", text))
+            manager.setPrimaryClip(ClipData.newPlainText("Address", text))
             true
         }.getOrDefault(false)
     }
